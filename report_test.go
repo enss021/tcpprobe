@@ -26,6 +26,15 @@ func TestSummarizeCountsAndPercentiles(t *testing.T) {
 	}
 }
 
+func TestPercentileEdges(t *testing.T) {
+	if got := percentile([]float64{7}, 95); got != 7 {
+		t.Fatalf("single sample = %v, want 7", got)
+	}
+	if got := percentile(nil, 50); got != 0 {
+		t.Fatalf("empty slice = %v, want 0", got)
+	}
+}
+
 func TestSummarizeEmptyRun(t *testing.T) {
 	s := Summarize(nil)
 	if s.Targets != 0 || s.OK != 0 || s.P95Ms != 0 {
